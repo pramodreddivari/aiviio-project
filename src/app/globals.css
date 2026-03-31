@@ -1,0 +1,463 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Custom Gradient Colors */
+  --color-gradient-primary-from: var(--gradient-primary-from);
+  --color-gradient-primary-to: var(--gradient-primary-to);
+  --color-gradient-secondary-from: var(--gradient-secondary-from);
+  --color-gradient-secondary-to: var(--gradient-secondary-to);
+  --color-gradient-accent-from: var(--gradient-accent-from);
+  --color-gradient-accent-to: var(--gradient-accent-to);
+  --color-gradient-button-from: var(--gradient-button-from);
+  --color-gradient-button-to: var(--gradient-button-to);
+  --color-gradient-button-hover-from: var(--gradient-button-hover-from);
+  --color-gradient-button-hover-to: var(--gradient-button-hover-to);
+
+  /* Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-shimmer: shimmer 2s infinite;
+  --animate-gradient-x: gradient-x 3s ease infinite;
+
+  /* Keyframes */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes gradient-x {
+
+    0%,
+    100% {
+      background-size: 200% 200%;
+      background-position: left center;
+    }
+
+    50% {
+      background-size: 200% 200%;
+      background-position: right center;
+    }
+  }
+}
+
+:root {
+  /* ============================================
+     AIVIIO LIGHT THEME - COLOR SYSTEM
+     ============================================ */
+
+  /* Base Colors - Main backgrounds and text */
+  --background: #FFFFFF;
+  /* Pure White - Main page background */
+  --foreground: #0F172A;
+  /* Dark Slate - Primary text color */
+
+  /* Card & Surface Colors */
+  --card: #F8FAFC;
+  /* Off-white - Card backgrounds */
+  --card-foreground: #0F172A;
+  /* Dark text on cards */
+
+  /* Popover & Dropdown Colors */
+  --popover: #FFFFFF;
+  /* White popover background */
+  --popover-foreground: #0F172A;
+  /* Dark popover text */
+
+  /* Brand Colors - Primary actions and accents */
+  --primary: #2563EB;
+  /* Darker Blue - Primary brand color (WCAG AA compliant) */
+  --primary-foreground: #FFFFFF;
+  /* White text on primary elements */
+
+  --secondary: #64748B;
+  /* Slate Gray - Secondary actions */
+  --secondary-foreground: #FFFFFF;
+  /* White text on secondary elements */
+
+  /* Brand Gradient Colors - Centralized gradient system */
+  --gradient-primary-from: #4F46E5;
+  /* Indigo-600 - Primary gradient start */
+  --gradient-primary-to: #0891B2;
+  /* Cyan-600 - Primary gradient end */
+
+  --gradient-secondary-from: #2563EB;
+  /* Blue-600 - Secondary gradient start */
+  --gradient-secondary-to: #0EA5E9;
+  /* Cyan-500 - Secondary gradient end */
+
+  --gradient-accent-from: #6366F1;
+  /* Indigo-500 - Accent gradient start */
+  --gradient-accent-to: #06B6D4;
+  /* Cyan-500 - Accent gradient end */
+
+  --gradient-button-from: #4F46E5;
+  /* Button gradient start */
+  --gradient-button-to: #0891B2;
+  /* Button gradient end */
+
+  --gradient-button-hover-from: #4338CA;
+  /* Button hover gradient start */
+  --gradient-button-hover-to: #0E7490;
+  /* Button hover gradient end */
+
+  /* Utility Colors - Muted states and accents */
+  --muted: #F1F5F9;
+  /* Light gray - Muted backgrounds */
+  --muted-foreground: #64748B;
+  /* Medium gray - Secondary text */
+
+  --accent: #EFF6FF;
+  /* Very light blue - Accent backgrounds */
+  --accent-foreground: #1E40AF;
+  /* Dark blue - Text on accents */
+
+  /* Destructive/Error Colors */
+  --destructive: #DC2626;
+  /* Red - Error/delete actions */
+  --destructive-foreground: #FFFFFF;
+  /* White text on destructive elements */
+
+  /* Border & Input Colors */
+  --border: #E2E8F0;
+  /* Light gray - Default borders */
+  --input: #F9FAFB;
+  /* Very light gray - Input backgrounds */
+  --ring: #2563EB;
+  /* Blue - Focus ring color */
+
+  /* Border Variations - For light theme transparency */
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  /* Very subtle borders */
+  --border-medium: rgba(0, 0, 0, 0.10);
+  /* Medium borders */
+  --border-strong: rgba(0, 0, 0, 0.15);
+  /* Strong borders */
+
+  /* Glass Effect Variables - Glassmorphism for light backgrounds */
+  --glass-background: rgba(255, 255, 255, 0.7);
+  /* Semi-transparent white */
+  --glass-border: rgba(0, 0, 0, 0.1);
+  /* Subtle dark border */
+  --glass-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  /* Light shadow */
+
+  --glass-card-from: rgba(248, 250, 252, 0.8);
+  /* Glass card gradient start */
+  --glass-card-to: rgba(255, 255, 255, 0.6);
+  /* Glass card gradient end */
+  --glass-card-border: rgba(0, 0, 0, 0.08);
+  /* Glass card border */
+  --glass-card-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1);
+  /* Glass card shadow */
+
+  --glass-card-hover-from: rgba(248, 250, 252, 0.9);
+  /* Hover gradient start */
+  --glass-card-hover-to: rgba(255, 255, 255, 0.7);
+  /* Hover gradient end */
+  --glass-card-hover-border: rgba(37, 99, 235, 0.3);
+  /* Hover border (blue) */
+  --glass-card-hover-shadow: 0 0 0 1px rgba(37, 99, 235, 0.1), 0 8px 40px -4px rgba(37, 99, 235, 0.15);
+  /* Hover shadow */
+
+  /* Overlay Colors */
+  --overlay-dark: rgba(0, 0, 0, 0.3);
+  /* Dark overlay for modals */
+  --overlay-light: rgba(0, 0, 0, 0.1);
+  /* Light overlay */
+
+  /* Component Radius */
+  --radius: 0.75rem;
+
+  /* Chart Colors - Data visualization */
+  --chart-1: #2563EB;
+  /* Blue */
+  --chart-2: #0EA5E9;
+  /* Cyan */
+  --chart-3: #10B981;
+  /* Green */
+  --chart-4: #F59E0B;
+  /* Amber */
+  --chart-5: #EF4444;
+  /* Red */
+
+  /* Sidebar Colors */
+  --sidebar: #F8FAFC;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #2563EB;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EFF6FF;
+  --sidebar-accent-foreground: #1E40AF;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #2563EB;
+}
+
+/* ============================================
+   GLASSMORPHISM EFFECTS
+   ============================================ */
+
+.glass {
+  background: var(--glass-background);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, var(--glass-card-from) 0%, var(--glass-card-to) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: linear-gradient(180deg, var(--glass-card-hover-from) 0%, var(--glass-card-hover-to) 100%);
+  border-color: var(--glass-card-hover-border);
+  box-shadow: var(--glass-card-hover-shadow);
+  transform: translateY(-4px);
+}
+
+/* ============================================
+   PREMIUM TEXT GRADIENTS - REMOVED
+   Use Tailwind classes instead:
+   - text-transparent bg-clip-text bg-gradient-to-r from-gradient-primary-from to-gradient-primary-to
+   ============================================ */
+
+/* Removed custom CSS classes - use Tailwind utilities instead */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    /* Disable text selection as requested */
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    position: relative;
+  }
+}
+
+/* Mobile specific GPU optimizations to prevent flickering */
+@media (max-width: 768px) {
+  .glass,
+  .glass-card {
+    /* Reduced blur for better mobile performance (12px -> 8px) */
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+
+    /* Layering stability and GPU acceleration */
+    isolation: isolate;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+
+    /* Prevent unnecessary repaints */
+    will-change: transform, opacity;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient-x {
+
+  0%,
+  100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-gradient-x {
+  animation: gradient-x 3s ease infinite;
+}
+
+/* Lenis smooth scrolling configuration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR STYLES
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #2563EB, #0EA5E9);
+  border-radius: 10px;
+  border: 2px solid #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #1D4ED8, #0284C7);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2563EB #F1F5F9;
+}
+
+/* ============================================
+   CUSTOM SLIDER STYLES
+   ============================================ */
+
+.slider-custom {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.slider-custom::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+  transition: all 0.3s ease;
+  border: 4px solid white;
+}
+
+.slider-custom::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.7);
+}
+
+.slider-custom::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.9);
+}
+
+.slider-custom::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+  transition: all 0.3s ease;
+  border: 4px solid white;
+}
+
+.slider-custom::-moz-range-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.7);
+}
+
+.slider-custom::-moz-range-thumb:active {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.9);
+}

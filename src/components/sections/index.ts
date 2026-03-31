@@ -1,0 +1,13 @@
+export { About } from "./About";
+export { CapstoneProjects } from "./CapstoneProjects";
+export { ContactFooter } from "./ContactFooter";
+export { Courses } from "./Courses";
+export { Features } from "./Features";
+export { Hero } from "./Hero";
+export { Navbar } from "./Navbar";
+export { TrainingPlans } from "./TrainingPlans";
+export { CompanyTrust } from "./CompanyTrust";
+export { Results } from "./Results";
+export { TargetAudience } from "./TargetAudience";
+export { ComparisonTable } from "./ComparisonTable";
+export { LandingFooter } from "./LandingFooter";
